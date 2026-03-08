@@ -11,18 +11,20 @@ export default function LoginPage() {
   });
   const router = useRouter();
 
-  const handleSubmit = async (e: any) => {
+  const handleLogin = async (e: any) => {
     e.preventDefault();
-    const endpoint = isRegister ? "/register" : "/login";
-    const res = await fetch(`http://localhost:5000${endpoint}`, {
+    const endpoint = isRegister ? "register" : "login";
+    const res = await fetch(`http://localhost:88/api/v1/auth/${endpoint}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
     });
 
     const data = await res.json();
-    if (data.token) {
-      localStorage.setItem("todo_token", data.token);
+    alert(data.message);
+
+    if (data.data.token) {
+      localStorage.setItem("todo_token", data.data.token);
       router.push("/dashboard");
     }
   };
@@ -33,7 +35,7 @@ export default function LoginPage() {
         <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">
           {isRegister ? "Create Account" : "Welcome Back"}
         </h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleLogin} className="space-y-4">
           {isRegister && (
             <input
               className="w-full p-3 border rounded-lg"

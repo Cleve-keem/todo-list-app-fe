@@ -1,5 +1,5 @@
-// src/app/dashboard/page.js
 "use client";
+
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { Trash2, Edit3, Plus, LogOut } from "lucide-react";
@@ -13,7 +13,7 @@ export default function Dashboard() {
   }, []);
 
   const fetchTodos = async () => {
-    const res = await api("/todos?page=1&limit=10");
+    const res = await api("/todos");
     const result = await res.json();
     setTodos(result.data || []);
   };
@@ -87,12 +87,12 @@ export default function Dashboard() {
               <p className="text-sm text-slate-500">{todo.description}</p>
             </div>
             <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              <button className="p-2 text-slate-400 hover:text-blue-600">
-                <Edit3 size={18} />
+              <button className="p-2 text-slate-800 hover:text-blue-600">
+                <Edit3 size={18} className=""/>
               </button>
               <button
                 onClick={() => handleDelete(todo.id)}
-                className="p-2 text-slate-400 hover:text-red-600"
+                className="p-2 text-slate-800 hover:text-red-600"
               >
                 <Trash2 size={18} />
               </button>

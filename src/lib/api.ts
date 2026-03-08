@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:88";
+const BASE_URL = "http://localhost:88/api/v1";
 
 export const api = async (endpoint: string, options: any = {}) => {
   const token = localStorage.getItem("todo_token");
@@ -15,9 +15,9 @@ export const api = async (endpoint: string, options: any = {}) => {
   });
 
   if (response.status === 401) {
-    // Optional: Redirect to login if token expires
     window.location.href = "/login";
   }
 
   return response;
 };
+
